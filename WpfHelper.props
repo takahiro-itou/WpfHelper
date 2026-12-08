@@ -24,6 +24,9 @@
     <Compile Include="$(WpHpThisDir)Utils/NotifyPropertyChangedBase.cs" />
 
     <Compile Include="$(WpHpThisDir)ViewModels/ViewModelBase.cs" />
+
+    <Compile Include="$(WpHpThisDir)Views/Options/GridViewLayout.cs" />
+    <Compile Include="$(WpHpThisDir)Views/Options/GridViewOption.cs" />
   </ItemGroup>
 
 </Project>
