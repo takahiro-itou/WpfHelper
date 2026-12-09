@@ -15,14 +15,14 @@
 using   System.Windows;
 
 
-namespace  WpfControl.Editor  {
+namespace  WpfHelper.Views.Options  {
 
 //========================================================================
 //
-//    MatrixLayout  class
+//    GridViewLayout  class
 //
 
-public  class  MatrixLayout : System.Windows.Freezable
+public  class  GridViewLayout : System.Windows.Freezable
 {
 
 //========================================================================
@@ -71,25 +71,25 @@ AFFECTS_LAYOUT =
 
 public  static  readonly  DependencyProperty  ColumnWidthsProperty =
 DependencyProperty.Register(
-    nameof(ColumnWidths), typeof(IList<double>), typeof(MatrixLayout),
+    nameof(ColumnWidths), typeof(IList<double>), typeof(GridViewLayout),
     new FrameworkPropertyMetadata(null, OnInternalPropertyChanged)
 );
 
 public  static  readonly  DependencyProperty  DefaultCellHeightProperty =
 DependencyProperty.Register(
-    nameof(DefaultCellHeight), typeof(double), typeof(MatrixLayout),
+    nameof(DefaultCellHeight), typeof(double), typeof(GridViewLayout),
     new FrameworkPropertyMetadata(25.0, OnInternalPropertyChanged)
 );
 
 public  static  readonly  DependencyProperty  DefaultCellWidthProperty =
 DependencyProperty.Register(
-    nameof(DefaultCellWidth), typeof(double), typeof(MatrixLayout),
+    nameof(DefaultCellWidth), typeof(double), typeof(GridViewLayout),
     new FrameworkPropertyMetadata(60.0, OnInternalPropertyChanged)
 );
 
 public  static  readonly  DependencyProperty  RowHeightsProperty =
 DependencyProperty.Register(
-    nameof(RowHeights), typeof(IList<double>), typeof(MatrixLayout),
+    nameof(RowHeights), typeof(IList<double>), typeof(GridViewLayout),
     new FrameworkPropertyMetadata(null, OnInternalPropertyChanged)
 );
 
@@ -106,7 +106,7 @@ DependencyProperty.Register(
 protected  override  Freezable
 CreateInstanceCore()
 {
-    return  new MatrixLayout();
+    return  new GridViewLayout();
 }
 
 
@@ -120,13 +120,13 @@ OnInternalPropertyChanged(
         DependencyObject                    d,
         DependencyPropertyChangedEventArgs  e)
 {
-    if ( d is MatrixLayout layouts ) {
+    if ( d is GridViewLayout layouts ) {
         layouts.PropertyChanged?.Invoke(layouts, EventArgs.Empty);
     }
 }
 
 
 
-}   //  End op class  MatrixLayout
+}   //  End op class  GridViewLayout
 
-}   //  End of namespace  WpfControl.Editor
+}   //  End of namespace  WpfHelper.Views.Options
