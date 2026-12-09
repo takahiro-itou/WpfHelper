@@ -13,32 +13,17 @@
 *************************************************************************/
 
 using   System.Windows;
-using   System.Windows.Media;
-
-using   WpfHelper.Utils;
 
 
 namespace  WpfControl.Editor  {
 
 //========================================================================
 //
-//    MatrixOption  class
+//    MatrixLayout  class
 //
 
-public  class  MatrixOption : System.Windows.Freezable
+public  class  MatrixLayout : System.Windows.Freezable
 {
-
-//========================================================================
-//
-//    Public Consts.
-//
-
-public  static  readonly  Brush     DEFAULT_BACKGROUND  =
-new  SolidColorBrush(Color.FromRgb(240, 240, 240));
-
-public  static  readonly  Brush     DEFAULT_BORDER_LINE =
-new  SolidColorBrush(Color.FromRgb(104, 140, 175));
-
 
 //========================================================================
 //
@@ -48,47 +33,24 @@ new  SolidColorBrush(Color.FromRgb(104, 140, 175));
 public  event   EventHandler?   PropertyChanged;
 
 
-public  Brush  Background {
-    get { return  (Brush)GetValue(BackgroundProperty); }
-    set { SetValue(BackgroundProperty, value); }
+public  IList<double>  ColumnWidths  {
+    get { return  (IList<double>)GetValue(ColumnWidthsProperty); }
+    set { SetValue(ColumnWidthsProperty, value); }
 }
 
-public  Brush  BorderLine  {
-    get { return  (Brush)GetValue(BorderLineProperty); }
-    set { SetValue(BorderLineProperty, value); }
+public  double  DefaultCellHeight {
+    get { return  (double)GetValue(DefaultCellHeightProperty); }
+    set { SetValue(DefaultCellHeightProperty, value); }
 }
 
-public  Brush  GridBgBrush  {
-    get { return  (Brush)GetValue(GridBgBrushProperty); }
-    set { SetValue(GridBgBrushProperty, value); }
+public  double  DefaultCellWidth  {
+    get { return  (double)GetValue(DefaultCellWidthProperty); }
+    set { SetValue(DefaultCellWidthProperty, value); }
 }
 
-public  Color  GridBgColor  {
-    get => (GridBgBrush is SolidColorBrush scb) ? scb.Color : Colors.White;
-    set { GridBgBrush = BrushCache.GetBrush(value); }
-}
-
-public  Brush  GridLine  {
-    get { return  (Brush)GetValue(GridLineProperty); }
-    set { SetValue(GridLineProperty, value); }
-}
-
-
-public  HorizontalAlignment  HorizontalTextAlign  {
-    get {
-        return  (HorizontalAlignment)GetValue(HorizontalTextAlignProperty);
-    }
-    set { SetValue(HorizontalTextAlignProperty, value); }
-}
-
-public  Thickness  TextPadding  {
-    get { return  (Thickness)GetValue(TextPaddingProperty); }
-    set { SetValue(TextPaddingProperty, value); }
-}
-
-public  VerticalAlignment  VerticalTextAlign  {
-    get { return  (VerticalAlignment)GetValue(VerticalTextAlignProperty); }
-    set { SetValue(VerticalTextAlignProperty, value); }
+public  IList<double>  RowHeights  {
+    get { return  (IList<double>)GetValue(RowHeightsProperty); }
+    set { SetValue(RowHeightsProperty, value); }
 }
 
 
@@ -101,56 +63,34 @@ private  const  FrameworkPropertyMetadataOptions
 AFFECTS_RENDER =
         FrameworkPropertyMetadataOptions.AffectsRender;
 
+private  const  FrameworkPropertyMetadataOptions
+AFFECTS_LAYOUT =
+        FrameworkPropertyMetadataOptions.AffectsMeasure |
+        AFFECTS_RENDER;
 
-public  static  readonly  DependencyProperty  BackgroundProperty =
+
+public  static  readonly  DependencyProperty  ColumnWidthsProperty =
 DependencyProperty.Register(
-    nameof(Background), typeof(Brush), typeof(MatrixOption),
-    new FrameworkPropertyMetadata(
-            DEFAULT_BACKGROUND, OnInternalPropertyChanged)
+    nameof(ColumnWidths), typeof(IList<double>), typeof(MatrixLayout),
+    new FrameworkPropertyMetadata(null, OnInternalPropertyChanged)
 );
 
-public  static  readonly  DependencyProperty  BorderLineProperty =
+public  static  readonly  DependencyProperty  DefaultCellHeightProperty =
 DependencyProperty.Register(
-    nameof(BorderLine), typeof(Brush), typeof(MatrixOption),
-    new FrameworkPropertyMetadata(
-            DEFAULT_BORDER_LINE, OnInternalPropertyChanged)
+    nameof(DefaultCellHeight), typeof(double), typeof(MatrixLayout),
+    new FrameworkPropertyMetadata(25.0, OnInternalPropertyChanged)
 );
 
-public  static  readonly  DependencyProperty  GridBgBrushProperty =
+public  static  readonly  DependencyProperty  DefaultCellWidthProperty =
 DependencyProperty.Register(
-    nameof(GridBgBrush), typeof(Brush), typeof(MatrixOption),
-    new FrameworkPropertyMetadata(
-            Brushes.White, OnInternalPropertyChanged)
+    nameof(DefaultCellWidth), typeof(double), typeof(MatrixLayout),
+    new FrameworkPropertyMetadata(60.0, OnInternalPropertyChanged)
 );
 
-public  static  readonly  DependencyProperty  GridLineProperty =
+public  static  readonly  DependencyProperty  RowHeightsProperty =
 DependencyProperty.Register(
-    nameof(GridLine), typeof(Brush), typeof(MatrixOption),
-    new FrameworkPropertyMetadata(
-            Brushes.Black, OnInternalPropertyChanged)
-);
-
-public  static  readonly  DependencyProperty  HorizontalTextAlignProperty =
-DependencyProperty.Register(
-    nameof(HorizontalTextAlign), typeof(HorizontalAlignment),
-    typeof(MatrixOption),
-    new FrameworkPropertyMetadata(
-            HorizontalAlignment.Left, OnInternalPropertyChanged)
-);
-
-public  static  readonly  DependencyProperty  TextPaddingProperty =
-DependencyProperty.Register(
-    nameof(TextPadding), typeof(Thickness), typeof(MatrixOption),
-    new FrameworkPropertyMetadata(
-            new Thickness(8, 0, 8, 0), OnInternalPropertyChanged)
-);
-
-public  static  readonly  DependencyProperty  VerticalTextAlignProperty =
-DependencyProperty.Register(
-    nameof(VerticalTextAlign), typeof(VerticalAlignment),
-    typeof(MatrixOption),
-    new FrameworkPropertyMetadata(
-            VerticalAlignment.Center, OnInternalPropertyChanged)
+    nameof(RowHeights), typeof(IList<double>), typeof(MatrixLayout),
+    new FrameworkPropertyMetadata(null, OnInternalPropertyChanged)
 );
 
 
@@ -166,7 +106,7 @@ DependencyProperty.Register(
 protected  override  Freezable
 CreateInstanceCore()
 {
-    return  new MatrixOption();
+    return  new MatrixLayout();
 }
 
 
@@ -180,12 +120,13 @@ OnInternalPropertyChanged(
         DependencyObject                    d,
         DependencyPropertyChangedEventArgs  e)
 {
-    if ( d is MatrixOption options ) {
-        options.PropertyChanged?.Invoke(options, EventArgs.Empty);
+    if ( d is MatrixLayout layouts ) {
+        layouts.PropertyChanged?.Invoke(layouts, EventArgs.Empty);
     }
 }
 
 
-}   //  End op class  MatrixOption
+
+}   //  End op class  MatrixLayout
 
 }   //  End of namespace  WpfControl.Editor
