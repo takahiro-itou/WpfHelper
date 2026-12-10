@@ -126,7 +126,6 @@ OnInternalPropertyChanged(
 }
 
 
-
-}   //  End op class  GridViewLayout
+}   //  End of class  GridViewLayout
 
 }   //  End of namespace  WpfHelper.Views.Options
