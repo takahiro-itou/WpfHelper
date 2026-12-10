@@ -18,14 +18,14 @@ using   System.Windows.Media;
 using   WpfHelper.Utils;
 
 
-namespace  WpfControl.Editor  {
+namespace  WpfHelper.Views.Options  {
 
 //========================================================================
 //
-//    MatrixOption  class
+//    GridViewOption  class
 //
 
-public  class  MatrixOption : System.Windows.Freezable
+public  class  GridViewOption : System.Windows.Freezable
 {
 
 //========================================================================
@@ -104,28 +104,28 @@ AFFECTS_RENDER =
 
 public  static  readonly  DependencyProperty  BackgroundProperty =
 DependencyProperty.Register(
-    nameof(Background), typeof(Brush), typeof(MatrixOption),
+    nameof(Background), typeof(Brush), typeof(GridViewOption),
     new FrameworkPropertyMetadata(
             DEFAULT_BACKGROUND, OnInternalPropertyChanged)
 );
 
 public  static  readonly  DependencyProperty  BorderLineProperty =
 DependencyProperty.Register(
-    nameof(BorderLine), typeof(Brush), typeof(MatrixOption),
+    nameof(BorderLine), typeof(Brush), typeof(GridViewOption),
     new FrameworkPropertyMetadata(
             DEFAULT_BORDER_LINE, OnInternalPropertyChanged)
 );
 
 public  static  readonly  DependencyProperty  GridBgBrushProperty =
 DependencyProperty.Register(
-    nameof(GridBgBrush), typeof(Brush), typeof(MatrixOption),
+    nameof(GridBgBrush), typeof(Brush), typeof(GridViewOption),
     new FrameworkPropertyMetadata(
             Brushes.White, OnInternalPropertyChanged)
 );
 
 public  static  readonly  DependencyProperty  GridLineProperty =
 DependencyProperty.Register(
-    nameof(GridLine), typeof(Brush), typeof(MatrixOption),
+    nameof(GridLine), typeof(Brush), typeof(GridViewOption),
     new FrameworkPropertyMetadata(
             Brushes.Black, OnInternalPropertyChanged)
 );
@@ -133,14 +133,14 @@ DependencyProperty.Register(
 public  static  readonly  DependencyProperty  HorizontalTextAlignProperty =
 DependencyProperty.Register(
     nameof(HorizontalTextAlign), typeof(HorizontalAlignment),
-    typeof(MatrixOption),
+    typeof(GridViewOption),
     new FrameworkPropertyMetadata(
             HorizontalAlignment.Left, OnInternalPropertyChanged)
 );
 
 public  static  readonly  DependencyProperty  TextPaddingProperty =
 DependencyProperty.Register(
-    nameof(TextPadding), typeof(Thickness), typeof(MatrixOption),
+    nameof(TextPadding), typeof(Thickness), typeof(GridViewOption),
     new FrameworkPropertyMetadata(
             new Thickness(8, 0, 8, 0), OnInternalPropertyChanged)
 );
@@ -148,7 +148,7 @@ DependencyProperty.Register(
 public  static  readonly  DependencyProperty  VerticalTextAlignProperty =
 DependencyProperty.Register(
     nameof(VerticalTextAlign), typeof(VerticalAlignment),
-    typeof(MatrixOption),
+    typeof(GridViewOption),
     new FrameworkPropertyMetadata(
             VerticalAlignment.Center, OnInternalPropertyChanged)
 );
@@ -166,7 +166,7 @@ DependencyProperty.Register(
 protected  override  Freezable
 CreateInstanceCore()
 {
-    return  new MatrixOption();
+    return  new GridViewOption();
 }
 
 
@@ -180,12 +180,12 @@ OnInternalPropertyChanged(
         DependencyObject                    d,
         DependencyPropertyChangedEventArgs  e)
 {
-    if ( d is MatrixOption options ) {
+    if ( d is GridViewOption options ) {
         options.PropertyChanged?.Invoke(options, EventArgs.Empty);
     }
 }
 
 
-}   //  End op class  MatrixOption
+}   //  End of class  GridViewOption
 
-}   //  End of namespace  WpfControl.Editor
+}   //  End of namespace  WpfHelper.Views.Options
